@@ -2,46 +2,54 @@
 
 Hardware designs for the PicoLume wireless LED prop system. All designs are created in KiCad.
 
-## Design Series
+## Current Design
 
-### series-prop (Primary)
+### [PicoLume_v5/](PicoLume_v5/) (Primary)
 
-The primary hardware design for production use. Contains the **PicoLume Board** - a compact control board designed to be installed on each prop in a synchronized LED light show.
+The current production control board designed to be installed on each prop in a synchronized wireless LED light show.
 
-**Current Design: receiver-v1**
+**Key Features:**
 
-An RP2040-based control board featuring:
+- **MCU & Flash:** RP2040 microcontroller with 16 Mbit (2 MB) QSPI flash (`W25Q16JVS`)
+- **Radio:** RFM69HCW 915 MHz transceiver with both a U.FL coaxial connector and wire-antenna pin
+- **Power Architecture:**
+  - Battery/charger and external switch screw terminals (`J1`, `J3`) with dual Keystone `3544-2` blade-fuse holders (`U7`, `U8`) and resettable polyfuses (`F1`, `F2`)
+  - 5V buck converter (`LMR51610YDBVR`) and 3.3V LDO (`RT9080-33GJ5`)
+  - Automatic USB / battery 5V power mux (`LM66200DRLR`)
+- **LED Output:** Screw terminal (`J7`) for addressable LED strips with a `74AHCT1G125` 5V level shifter on `GPIO14`
+- **USB & Debug:** USB-C connector (`J13`), 4-pin USB breakout header (`J11`), and 3-pin SWD header (`J10`)
+- **Display & Expansion:** 4-pin I2C header (`J2`) for a 0.91" OLED display and a 15-pin GPIO/ADC screw terminal (`J4`)
+- **Controls & Mechanical:** `RUN`, `BOOTSEL`, and user (`GPIO3`) tactile buttons, onboard status LED, and four M3 mounting holes
 
-- RP2040 microcontroller with 16MB flash (W25Q16JVS)
-- RFM69HCW radio module (915 MHz) for wireless timecode reception
-- USB-C connector for programming and show file upload
-- Dual power input with automatic switching (LM66200)
-- 5V buck converter (AP63205WU) for LED strip power
-- Pinout for 0.91" OLED display (I2C)
-- Screw terminals for LED strip connection (WS2812B)
-- Level shifter (74AHCT1G125) for reliable LED data signal
-- Three tactile buttons for configuration
-- Onboard WS2812B status LED
-- Four M3 mounting holes
+**Included Files:**
 
-The PicoLume Board is the core control component. A complete receiver or transmitter setup requires additional hardware (enclosures, power supplies, antennas, etc.) which are currently being designed.
+- KiCad project, schematic, PCB layout, and design rules (`PicoLume_v5.kicad_*`)
+- Local symbol/footprint libraries (`PicoLume.kicad_sym`, `PicoLume.pretty/`) and 3D models (`3D/`)
+- Interactive BOM (`bom/ibom.html`) and fabrication outputs (`production/` — Gerbers, BOM, pick-and-place positions, and IPC netlist)
 
-### series-legacy (Prototypes)
+The PicoLume board is the core control component; a complete prop or transmitter setup also requires an enclosure, power source, LED strip, and antenna.
 
-Early prototype designs from the development phase. These boards were used for proof-of-concept testing and firmware development.
+## Archived Designs
 
-**Note:** These designs are prototypes and are not suited for production use.
+### [Legacy/](Legacy/)
 
-| Version | Description                   |
-| ------- | ----------------------------- |
-| v1      | Initial RFM69-based design    |
-| v2      | RP2040 with Pi Pico footprint |
-| v3      | Refined RP2040 design         |
-| v4      | RP2350 Experiment             |
+Previous prototype and early production revisions kept for reference.
+
+**Note:** These designs are superseded by `PicoLume_v5` and are not recommended for new builds.
+
+| Folder | Description |
+| ------ | ----------- |
+| `Legacy/series-prop/` | Earlier `receiver-v0.1.0` and `remote-v0.1.0` RP2040 prop boards |
+| `Legacy/v1/` | Initial RFM69-based prototype |
+| `Legacy/v2/` | RP2040 prototype with Pi Pico footprint |
+| `Legacy/v3/` | Refined RP2040 prototype |
+| `Legacy/v4/` | RP2350 experiment |
 
 ## Related Repositories
 
-- **firmware/** - Arduino firmware for receiver and remote devices
+- **firmware** — Arduino firmware for PicoLume receivers and transmitters
+- **studio** — Show authoring and timeline editor application
+- **website** — Documentation, online Studio editor, and downloads
 
 ## License
 
