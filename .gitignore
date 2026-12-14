@@ -36,3 +36,7 @@ desktop.ini
 .claude/
 AGENTS.md
 CLAUDE.md
+
+# Local board review / analysis artifacts
+**/review/
+
